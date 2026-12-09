@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Lost & Found Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Campus Lost & Found Portal</h1>
+    <p>Report lost or found items on campus and reconnect them with their owners.</p>
+  </header>
+
+  <main class="container">
+    <!-- Post Item Form -->
+    <section class="card">
+      <h2>Report an Item</h2>
+      <form id="itemForm">
+        <div class="row">
+          <div class="field">
+            <label for="type">Report Type *</label>
+            <select id="type" required>
+              <option value="Lost">Lost</option>
+              <option value="Found">Found</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="category">Category *</label>
+            <select id="category" required>
+              <option value="Electronics">Electronics</option>
+              <option value="Documents/ID">Documents/ID</option>
+              <option value="Keys">Keys</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="title">Item Title *</label>
+          <input type="text" id="title" placeholder="e.g., Black Dell Laptop Charger" required />
+        </div>
+
+        <div class="field">
+          <label for="description">Description *</label>
+          <textarea id="description" rows="3" placeholder="Color, brand, stickers, or identifying marks..." required></textarea>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="location">Location *</label>
+            <input type="text" id="location" placeholder="e.g., Central Library, 2nd Floor" required />
+          </div>
+          <div class="field">
+            <label for="date">Date *</label>
+            <input type="date" id="date" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="contactInfo">Contact Info (Email or Phone) *</label>
+          <input type="text" id="contactInfo" placeholder="e.g., student@university.edu or 9876543210" required />
+        </div>
+
+        <button type="submit" class="btn-primary">Submit Report</button>
+        <p id="formMessage" class="message"></p>
+      </form>
+    </section>
+
+    <!-- Search, Filter & Items Feed -->
+    <section class="card">
+      <h2>Reported Items</h2>
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search title, description, or location..." />
+        <select id="filterType">
+          <option value="All">All Types</option>
+          <option value="Lost">Lost</option>
+          <option value="Found">Found</option>
+        </select>
+        <select id="filterCategory">
+          <option value="All">All Categories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Documents/ID">Documents/ID</option>
+          <option value="Keys">Keys</option>
+          <option value="Clothing">Clothing</option>
+          <option value="Accessories">Accessories</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div id="itemsList" class="items-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
